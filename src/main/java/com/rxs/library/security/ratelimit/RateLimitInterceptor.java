@@ -51,6 +51,8 @@ public class RateLimitInterceptor implements HandlerInterceptor {
             decision =
                     limiter.tryAcquire(
                             "resetPassword", request.getRemoteAddr(), properties.getRegister());
+        } else if ("/IBookBiz/queryBook/page".equals(route)) {
+            decision = limiter.tryAcquire("queryBook", request.getRemoteAddr(), properties.getQueryBook());
         } else if ("/ILoanBiz/borrowBook".equals(route) || "/ILoanBiz/returnBook".equals(route)) {
             Principal principal = request.getUserPrincipal();
             if (principal == null) {

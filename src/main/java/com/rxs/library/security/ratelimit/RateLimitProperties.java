@@ -38,6 +38,8 @@ public class RateLimitProperties {
     @Valid @NotNull private Rule register = new Rule(5, Duration.ofMinutes(1));
     /** 借还限流规则。 */
     @Valid @NotNull private Rule loan = new Rule(10, Duration.ofMinutes(1));
+    /** 借还限流规则。 */
+    @Valid @NotNull private Rule queryBook = new Rule(240, Duration.ofMinutes(1));
 
     /**
      * 描述 : 使用连续补充策略，空闲一个完整周期后可安全回收令牌桶。

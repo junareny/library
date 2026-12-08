@@ -123,8 +123,7 @@ public class AuthAppService {
     }
 
     private void verifyPassword(CredentialsBO credentials, UserTPO user) {
-        boolean valid =
-                passwords.matches(
+        boolean valid = passwords.matches(
                         credentials.password(), user == null ? dummyHash : user.getPasswordHash());
         if (user == null || !valid) {
             throw new ApiException(LibraryErrorCode.UNAUTHORIZED);
