@@ -15,7 +15,12 @@ import org.junit.jupiter.api.Test;
 
 import io.github.bucket4j.TimeMeter;
 
-/** 使用可控单调时钟验证补充、并发、身份隔离和桶容量边界。 */
+/**
+ * 描述 : 使用可控单调时钟验证补充、并发、身份隔离和桶容量边界。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class RateLimitServiceTest {
     @Test
     @DisplayName("令牌耗尽后拒绝，按连续补充时间恢复并向上取整重试秒数")

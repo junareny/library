@@ -10,7 +10,12 @@ import com.rxs.library.security.ratelimit.RateLimitProperties;
 
 import lombok.RequiredArgsConstructor;
 
-/** 将接口限流纳入现有 MVC 请求链，保留安全过滤器及国际化处理顺序。 */
+/**
+ * 描述 : 将接口限流纳入现有 MVC 请求链，保留安全过滤器及国际化处理顺序。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Configuration
 @EnableConfigurationProperties(RateLimitProperties.class)
 @RequiredArgsConstructor

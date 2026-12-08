@@ -9,7 +9,12 @@ import com.rxs.library.common.SuccessCode;
 
 import lombok.RequiredArgsConstructor;
 
-/** 按当前请求语言构造成功结果，供控制器或其他后端组件复用。 */
+/**
+ * 描述 : 按当前请求语言构造成功结果，供控制器或其他后端组件复用。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Component
 @RequiredArgsConstructor
 public class LocalizedResultFactory {

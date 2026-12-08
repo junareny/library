@@ -20,7 +20,12 @@ import com.rxs.library.i18n.LocalizedResultFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-/** 公开书目查询业务接口。 */
+/**
+ * 描述 : 公开书目查询业务接口。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @RestController
 @RequestMapping("/IBookBiz")
 @Tag(name = "书目查询")

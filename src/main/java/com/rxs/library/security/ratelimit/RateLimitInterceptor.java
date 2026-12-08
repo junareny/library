@@ -18,7 +18,12 @@ import com.rxs.library.i18n.LocalizedMessages;
 
 import lombok.RequiredArgsConstructor;
 
-/** 在认证之后、业务执行之前限流，按实际路由匹配，避免上下文路径影响规则。 */
+/**
+ * 描述 : 在认证之后、业务执行之前限流，按实际路由匹配，避免上下文路径影响规则。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Component
 @RequiredArgsConstructor
 public class RateLimitInterceptor implements HandlerInterceptor {
@@ -39,7 +44,13 @@ public class RateLimitInterceptor implements HandlerInterceptor {
         if ("/IAuthBiz/login".equals(route)) {
             decision = limiter.tryAcquire("login", request.getRemoteAddr(), properties.getLogin());
         } else if ("/IAuthBiz/register".equals(route)) {
-            decision = limiter.tryAcquire("register", request.getRemoteAddr(), properties.getRegister());
+            decision =
+                    limiter.tryAcquire(
+                            "register", request.getRemoteAddr(), properties.getRegister());
+        } else if ("/IAuthBiz/resetPassword".equals(route)) {
+            decision =
+                    limiter.tryAcquire(
+                            "resetPassword", request.getRemoteAddr(), properties.getRegister());
         } else if ("/ILoanBiz/borrowBook".equals(route) || "/ILoanBiz/returnBook".equals(route)) {
             Principal principal = request.getUserPrincipal();
             if (principal == null) {

@@ -53,7 +53,12 @@ import com.rxs.library.loan.application.service.LoanAppService;
 import com.rxs.library.loan.domain.service.ILoanTableService;
 import com.rxs.library.user.domain.service.IUserTableService;
 
-/** 共享测试上下文和数据清理逻辑，仅允许操作专用 MySQL 5.7 测试库。 */
+/**
+ * 描述 : 共享测试上下文和数据清理逻辑，仅允许操作专用 MySQL 5.7 测试库。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @SpringBootTest(
         properties = {
             "spring.config.import=optional:file:./.local/test-database.properties",
@@ -194,6 +199,12 @@ abstract class AbstractLibraryIntegrationTest {
         }
     }
 
+    /**
+     * 描述 : 测试上下文配置。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     @TestConfiguration
     static class TimeConfig {
         @Bean
@@ -208,7 +219,12 @@ abstract class AbstractLibraryIntegrationTest {
         }
     }
 
-    /** 仅在测试上下文注册，覆盖异常兜底路径，不增加生产接口。 */
+    /**
+     * 描述 : 仅在测试上下文注册，覆盖异常兜底路径，不增加生产接口。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     @TestComponent
     @RestController
     static class FailureController {
@@ -224,6 +240,12 @@ abstract class AbstractLibraryIntegrationTest {
         }
     }
 
+    /**
+     * 描述 : 可控测试时钟。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     static class TestClock extends Clock {
         private volatile Instant now = NOW;
 

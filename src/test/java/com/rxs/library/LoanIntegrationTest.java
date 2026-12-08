@@ -15,7 +15,12 @@ import org.springframework.test.web.servlet.MvcResult;
 import com.rxs.library.exception.LibraryErrorCode;
 import com.rxs.library.loan.domain.vo.LoanVO;
 
-/** 借还业务规则集成测试。 */
+/**
+ * 描述 : 借还业务规则集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class LoanIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("借还接口闭环与归属校验")

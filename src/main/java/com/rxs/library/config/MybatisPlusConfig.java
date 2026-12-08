@@ -7,7 +7,12 @@ import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
 
-/** MySQL 5.7 分页配置。 */
+/**
+ * 描述 : MySQL 5.7 分页配置。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Configuration
 public class MybatisPlusConfig {
     @Bean

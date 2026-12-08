@@ -1,4 +1,11 @@
 package com.rxs.library.auth.domain.vo;
 
-/** 注册用户公开身份。 */
-public record UserVO(Long id, String username) {}
+/**
+ * 描述 : 注册用户公开身份。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
+public record UserVO(
+        /** 用户 ID。 */ Long id,
+        /** 用户名。 */ String username) {}

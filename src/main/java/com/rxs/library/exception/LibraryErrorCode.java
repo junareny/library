@@ -7,7 +7,12 @@ import com.rxs.library.common.MessageCode;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/** 参考 PdmErrorCode，将对外错误码、国际化资源键和 HTTP 状态集中定义。 */
+/**
+ * 描述 : 参考 PdmErrorCode，将对外错误码、国际化资源键和 HTTP 状态集中定义。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Getter
 @AllArgsConstructor
 public enum LibraryErrorCode implements MessageCode {
@@ -84,6 +89,12 @@ public enum LibraryErrorCode implements MessageCode {
     private final HttpStatus status;
 
     /** 注解参数要求编译期常量，这些资源键同时由对应枚举项引用。 */
+    /**
+     * 描述 : 校验消息资源键常量。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     public static final class Keys {
         public static final String USERNAME_REQUIRED = "validation.username.required";
         public static final String USERNAME_FORMAT = "validation.username.format";

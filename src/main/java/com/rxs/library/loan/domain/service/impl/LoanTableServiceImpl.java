@@ -12,7 +12,12 @@ import com.rxs.library.loan.domain.entity.LoanTPO;
 import com.rxs.library.loan.domain.service.ILoanTableService;
 import com.rxs.library.loan.infrastructure.mapper.ILoanTableMapper;
 
-/** 借阅表 MyBatis-Plus 数据操作实现。 */
+/**
+ * 描述 : 借阅表 MyBatis-Plus 数据操作实现。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 public class LoanTableServiceImpl extends ServiceImpl<ILoanTableMapper, LoanTPO>
         implements ILoanTableService {

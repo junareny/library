@@ -18,7 +18,12 @@ import com.rxs.library.i18n.LocalizedResultFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-/** 用户认证业务接口。 */
+/**
+ * 描述 : 用户认证业务接口。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @RestController
 @RequestMapping("/IAuthBiz")
 @Tag(name = "用户认证")
@@ -37,5 +42,12 @@ public class AuthBizController extends AbstractController<AuthAppService> {
     @Operation(description = "登录并签发令牌")
     public Result<TokenVO> login(@Valid @RequestBody CredentialsBO bo) {
         return success(getAppService().login(bo));
+    }
+
+    @PostMapping("/resetPassword")
+    @Operation(description = "校验当前密码后重置密码")
+    public Result<Void> resetPassword(@Valid @RequestBody CredentialsBO bo) {
+        getAppService().resetPassword(bo);
+        return success(null);
     }
 }

@@ -14,7 +14,12 @@ import com.rxs.library.exception.LibraryErrorCode;
 
 import lombok.RequiredArgsConstructor;
 
-/** 统一解析请求语言并读取消息，未支持或非法语言回退为简体中文。 */
+/**
+ * 描述 : 统一解析请求语言并读取消息，未支持或非法语言回退为简体中文。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Component
 @RequiredArgsConstructor
 public class LocalizedMessages {

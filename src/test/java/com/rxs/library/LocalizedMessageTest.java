@@ -22,7 +22,12 @@ import com.rxs.library.exception.LibraryErrorCode;
 import com.rxs.library.i18n.LocalizedMessages;
 import com.rxs.library.i18n.LocalizedResultFactory;
 
-/** 无需数据库的消息工厂与错误枚举单元测试。 */
+/**
+ * 描述 : 无需数据库的消息工厂与错误枚举单元测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class LocalizedMessageTest {
     @Test
     @DisplayName("结果工厂在序列化前完成消息翻译")

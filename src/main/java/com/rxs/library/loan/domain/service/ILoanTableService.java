@@ -6,7 +6,12 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.rxs.library.loan.domain.entity.LoanTPO;
 
-/** 借阅表数据操作服务。 */
+/**
+ * 描述 : 借阅表数据操作服务。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 public interface ILoanTableService extends IService<LoanTPO> {
     IPage<LoanTPO> queryCurrentPage(Long userId, int page, int size);
 

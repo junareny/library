@@ -1,6 +1,11 @@
 (() => {
   'use strict';
   const english = {
+    重置密码: 'Reset password',
+    '请填写用户名和当前密码，确认重置密码？':
+      'Enter your username and current password. Reset your password?',
+    '密码已重置，请使用新密码登录。':
+      'Password reset. Please sign in with the new password.',
     探索不同的知识世界: 'Explore a world of knowledge',
     '搜索书名，发现新知…': 'Search titles, discover more…',
     '。': '.',

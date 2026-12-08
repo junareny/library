@@ -14,7 +14,12 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** 认证与访问控制集成测试。 */
+/**
+ * 描述 : 认证与访问控制集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class AuthIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("首页和静态资源公开，借阅接口需要认证")
@@ -63,6 +68,47 @@ class AuthIntegrationTest extends AbstractLibraryIntegrationTest {
                                 .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("body.total").value(0));
+    }
+
+    @Test
+    @DisplayName("重置密码为默认密码")
+    void resetPasswordToDefault() throws Exception {
+        user("alice");
+        user("bobby");
+        mvc.perform(postJson("/IAuthBiz/resetPassword", "{\"username\":\"alice\"}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(
+                        postJson(
+                                "/IAuthBiz/resetPassword",
+                                "{\"username\":\"alice\",\"password\":\"incorrect\"}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(
+                        post("/IAuthBiz/resetPassword")
+                                .contentType("application/json")
+                                .content("{\"username\":\"alice\",\"password\":\"password123\"}"))
+                .andExpect(status().isOk());
+        assertThat(
+                        jdbc.queryForObject(
+                                "SELECT password_hash FROM users WHERE username='alice'",
+                                String.class))
+                .startsWith("$2")
+                .isNotEqualTo("12345678");
+        mvc.perform(
+                        postJson(
+                                "/IAuthBiz/login",
+                                "{\"username\":\"alice\",\"password\":\"password123\"}"))
+                .andExpect(status().isUnauthorized());
+        login("bobby");
+        mvc.perform(
+                        post("/IAuthBiz/login")
+                                .contentType("application/json")
+                                .content("{\"username\":\"alice\",\"password\":\"12345678\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(
+                        post("/IAuthBiz/resetPassword")
+                                .contentType("application/json")
+                                .content("{\"username\":\"missing\",\"password\":\"password123\"}"))
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

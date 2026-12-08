@@ -11,7 +11,12 @@ import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 
-/** 让控制器与安全过滤器使用一致的语言协商规则。 */
+/**
+ * 描述 : 让控制器与安全过滤器使用一致的语言协商规则。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Configuration
 public class InternationalizationConfig {
     @Bean

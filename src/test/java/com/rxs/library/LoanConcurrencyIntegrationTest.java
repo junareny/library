@@ -9,7 +9,12 @@ import org.junit.jupiter.api.Test;
 
 import com.rxs.library.loan.domain.vo.LoanVO;
 
-/** 真实数据库并发借还集成测试。 */
+/**
+ * 描述 : 真实数据库并发借还集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class LoanConcurrencyIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("两名用户争抢最后一本")

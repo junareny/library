@@ -15,7 +15,12 @@ import org.springframework.transaction.support.TransactionTemplate;
 import com.rxs.library.loan.domain.entity.LoanTPO;
 import com.rxs.library.loan.domain.vo.LoanVO;
 
-/** MySQL 5.7 持久化与事务回滚集成测试。 */
+/**
+ * 描述 : MySQL 5.7 持久化与事务回滚集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class PersistenceIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("MySQL 5.7 触发器约束库存与借还时间")

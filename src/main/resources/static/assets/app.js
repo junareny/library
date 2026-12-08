@@ -343,6 +343,7 @@
     $('#auth-description').textContent =
       mode === 'login' ? t('登录，继续你的阅读旅程。') : t('创建一个账号，让好书与你相遇。');
     $('#auth-submit').textContent = mode === 'login' ? t('登录') : t('注册并登录');
+    $('#reset-password').hidden = mode !== 'login';
     $('#auth-switch-copy').innerHTML =
       `${mode === 'login' ? t('还没有账号？') : t('已经有账号？')}<button type="button" id="auth-switch">${mode === 'login' ? t('立即注册') : t('返回登录')}</button>`;
     $('#password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
@@ -354,7 +355,7 @@
     }
     $('#username').focus();
   }
-  async function submitAuth(event) {
+  async function submitAuth(event, resetting = false) {
     event.preventDefault();
     if (state.authBusy) return;
     const username = $('#username').value;
@@ -372,6 +373,7 @@
       return;
     }
     state.authBusy = true;
+    $('#reset-password').disabled = true;
     $('#language-select').disabled = true;
     $('#auth-submit').disabled = true;
     $('#auth-submit').textContent = t('请稍候…');
@@ -379,6 +381,14 @@
     let registered = false;
     try {
       const body = JSON.stringify({ username, password });
+      if (resetting) {
+        await api('/IAuthBiz/resetPassword', { method: 'POST', body });
+        clearSession();
+        $('#password').value = '';
+        notice(t('密码已重置，请使用新密码登录。'));
+        $('#auth-description').textContent = t('密码已重置，请使用新密码登录。');
+        return;
+      }
       if (registering) {
         await api('/IAuthBiz/register', { method: 'POST', body });
         registered = true;
@@ -407,6 +417,7 @@
       errorNode.hidden = false;
     } finally {
       state.authBusy = false;
+      $('#reset-password').disabled = false;
       $('#language-select').disabled = false;
       $('#auth-submit').disabled = false;
       $('#auth-submit').textContent = state.authMode === 'login' ? t('登录') : t('注册并登录');
@@ -500,6 +511,9 @@
       if (button.dataset.close === 'auth-dialog' && state.authBusy) return;
       if (button.dataset.close === 'return-dialog' && $('#confirm-return').disabled) return;
       $(`#${button.dataset.close}`).close();
+    } else if (button.id === 'reset-password') {
+      if (window.confirm(t('请填写用户名和当前密码，确认重置密码？')))
+        submitAuth(event, true);
     } else if (button.id === 'auth-switch')
       openAuth(state.authMode === 'login' ? 'register' : 'login');
     else if (button.id === 'toggle-password') {

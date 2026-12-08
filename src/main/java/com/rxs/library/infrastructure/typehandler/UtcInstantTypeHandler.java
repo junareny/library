@@ -13,7 +13,12 @@ import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
 import org.apache.ibatis.type.MappedTypes;
 
-/** 将 DATETIME(6) 明确按 UTC 读写，不受 JVM 默认时区影响。 */
+/**
+ * 描述 : 将 DATETIME(6) 明确按 UTC 读写，不受 JVM 默认时区影响。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @MappedTypes(Instant.class)
 public class UtcInstantTypeHandler extends BaseTypeHandler<Instant> {
     private Calendar utc() {

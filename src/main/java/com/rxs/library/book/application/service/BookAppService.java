@@ -11,7 +11,12 @@ import com.rxs.library.common.ApiException;
 
 import lombok.RequiredArgsConstructor;
 
-/** 书目查询应用服务。 */
+/**
+ * 描述 : 书目查询应用服务。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)

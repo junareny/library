@@ -16,7 +16,12 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import com.rxs.library.exception.LibraryErrorCode;
 import com.rxs.library.security.ratelimit.RateLimitProperties;
 
-/** 通过真实安全链和 MVC 链验证限流响应、身份隔离及业务无副作用。 */
+/**
+ * 描述 : 通过真实安全链和 MVC 链验证限流响应、身份隔离及业务无副作用。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @TestPropertySource(
         properties = {
             "app.rate-limit.enabled=true",
@@ -29,6 +34,23 @@ import com.rxs.library.security.ratelimit.RateLimitProperties;
         })
 class RateLimitIntegrationTest extends AbstractLibraryIntegrationTest {
     @Autowired private RateLimitProperties rateLimitProperties;
+
+    @Test
+    @DisplayName("密码重置超限不修改密码，且不占用登录额度")
+    void passwordResetIsLimitedBeforePasswordUpdate() throws Exception {
+        user("reset_rate");
+        String incorrect = "{\"username\":\"reset_rate\",\"password\":\"incorrect\"}";
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(fromIp(postJson("/IAuthBiz/resetPassword", incorrect), "192.0.2.5"))
+                    .andExpect(status().isUnauthorized());
+        }
+        String correct = "{\"username\":\"reset_rate\",\"password\":\"password123\"}";
+        mvc.perform(fromIp(postJson("/IAuthBiz/resetPassword", correct), "192.0.2.5"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().exists("Retry-After"));
+        mvc.perform(fromIp(postJson("/IAuthBiz/login", correct), "192.0.2.5"))
+                .andExpect(status().isOk());
+    }
 
     @Test
     @DisplayName("登录超限返回中英文消息、429 状态及重试时间")

@@ -7,7 +7,12 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
-/** 接口文档及 Bearer JWT 认证说明。 */
+/**
+ * 描述 : 接口文档及 Bearer JWT 认证说明。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Configuration
 @OpenAPIDefinition(
         info =

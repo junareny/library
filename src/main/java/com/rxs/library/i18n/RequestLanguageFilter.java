@@ -15,7 +15,12 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** 在安全过滤器之前设置语言，使认证和权限错误也使用同一套消息。 */
+/**
+ * 描述 : 在安全过滤器之前设置语言，使认证和权限错误也使用同一套消息。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RequestLanguageFilter extends OncePerRequestFilter {

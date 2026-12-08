@@ -22,7 +22,12 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MvcResult;
 
-/** 接口中英文消息与语言隔离集成测试。 */
+/**
+ * 描述 : 接口中英文消息与语言隔离集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class InternationalizationIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("语言协商与成功消息")

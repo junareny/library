@@ -6,7 +6,12 @@ import org.apache.ibatis.annotations.Param;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.rxs.library.book.domain.entity.BookTPO;
 
-/** 书目表持久化接口，自定义 SQL 见同名 XML。 */
+/**
+ * 描述 : 书目表持久化接口，自定义 SQL 见同名 XML。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Mapper
 public interface IBookTableMapper extends BaseMapper<BookTPO> {
     int decrement(@Param("id") Long id);

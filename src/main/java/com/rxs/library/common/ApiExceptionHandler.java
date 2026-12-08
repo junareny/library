@@ -29,7 +29,12 @@ import com.rxs.library.i18n.LocalizedMessages;
 
 import lombok.RequiredArgsConstructor;
 
-/** 统一输出 Result，避免向客户端暴露数据库或堆栈信息。 */
+/**
+ * 描述 : 统一输出 Result，避免向客户端暴露数据库或堆栈信息。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @RestControllerAdvice
 @RequiredArgsConstructor
 public class ApiExceptionHandler {

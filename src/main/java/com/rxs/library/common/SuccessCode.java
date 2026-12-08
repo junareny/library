@@ -3,7 +3,12 @@ package com.rxs.library.common;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/** 成功消息同样绑定返回码与国际化资源键。 */
+/**
+ * 描述 : 成功消息同样绑定返回码与国际化资源键。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Getter
 @AllArgsConstructor
 public enum SuccessCode implements MessageCode {

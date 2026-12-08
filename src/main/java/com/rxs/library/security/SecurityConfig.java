@@ -40,7 +40,12 @@ import com.rxs.library.i18n.LocalizedMessages;
 
 import lombok.RequiredArgsConstructor;
 
-/** 无状态 Bearer 认证、签名校验和公开资源访问策略。 */
+/**
+ * 描述 : 无状态 Bearer 认证、签名校验和公开资源访问策略。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -109,6 +114,7 @@ public class SecurityConfig {
                                 auth.requestMatchers(
                                                 "/IAuthBiz/register",
                                                 "/IAuthBiz/login",
+                                                "/IAuthBiz/resetPassword",
                                                 "/v3/api-docs/**",
                                                 "/swagger-ui/**",
                                                 "/swagger-ui.html",

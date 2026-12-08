@@ -9,7 +9,12 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-/** 书目检索与分页集成测试。 */
+/**
+ * 描述 : 书目检索与分页集成测试。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 class BookIntegrationTest extends AbstractLibraryIntegrationTest {
     @Test
     @DisplayName("公开书目分页、筛选与详情")

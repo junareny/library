@@ -11,7 +11,12 @@ import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
 import io.github.bucket4j.TimeMeter;
 
-/** 使用单调时钟维护有界令牌桶，避免时钟回拨及活跃桶被淘汰后额度重置。 */
+/**
+ * 描述 : 使用单调时钟维护有界令牌桶，避免时钟回拨及活跃桶被淘汰后额度重置。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 public class RateLimitService {
     private static final long NANOS_PER_SECOND = Duration.ofSeconds(1).toNanos();
@@ -70,11 +75,28 @@ public class RateLimitService {
         return new Decision(false, Math.max(1, waitSeconds));
     }
 
-    /** 重试时间以整秒向上取整，可直接写入 Retry-After 响应头。 */
+    /**
+     * 描述 : 重试时间以整秒向上取整，可直接写入 Retry-After 响应头。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     public record Decision(boolean allowed, long retryAfterSeconds) {}
 
+    /**
+     * 描述 : 限流桶的业务范围和身份键。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     private record Key(String scope, String identity) {}
 
+    /**
+     * 描述 : 限流桶及其最近访问时间。
+     *
+     * @author : renyajun
+     * @version : v1
+     */
     private static final class Entry {
         private final Bucket bucket;
         private final long idleNanos;

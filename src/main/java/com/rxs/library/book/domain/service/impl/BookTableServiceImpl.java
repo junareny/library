@@ -10,7 +10,12 @@ import com.rxs.library.book.domain.entity.BookTPO;
 import com.rxs.library.book.domain.service.IBookTableService;
 import com.rxs.library.book.infrastructure.mapper.IBookTableMapper;
 
-/** 书目表 MyBatis-Plus 数据操作实现。 */
+/**
+ * 描述 : 书目表 MyBatis-Plus 数据操作实现。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 public class BookTableServiceImpl extends ServiceImpl<IBookTableMapper, BookTPO>
         implements IBookTableService {

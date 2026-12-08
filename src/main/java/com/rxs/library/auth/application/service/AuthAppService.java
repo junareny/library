@@ -14,6 +14,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.rxs.library.auth.AuthConstant;
 import com.rxs.library.auth.domain.bo.CredentialsBO;
 import com.rxs.library.auth.domain.vo.TokenVO;
 import com.rxs.library.auth.domain.vo.UserVO;
@@ -22,7 +23,12 @@ import com.rxs.library.exception.LibraryErrorCode;
 import com.rxs.library.user.domain.entity.UserTPO;
 import com.rxs.library.user.domain.service.IUserTableService;
 
-/** 注册、密码验证与访问令牌签发服务。 */
+/**
+ * 描述 : 注册、登录、密码重置与访问令牌签发服务。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 public class AuthAppService {
     private final IUserTableService users;
@@ -78,13 +84,7 @@ public class AuthAppService {
      */
     @Transactional(readOnly = true)
     public TokenVO login(CredentialsBO credentials) {
-        UserTPO user = users.findByUsername(credentials.username());
-        boolean valid =
-                passwords.matches(
-                        credentials.password(), user == null ? dummyHash : user.getPasswordHash());
-        if (user == null || !valid) {
-            throw new ApiException(LibraryErrorCode.UNAUTHORIZED);
-        }
+        UserTPO user = verifyCredentials(credentials);
         Instant now = clock.instant();
         JwtClaimsSet claims =
                 JwtClaimsSet.builder()
@@ -99,5 +99,35 @@ public class AuthAppService {
                                         JwsHeader.with(MacAlgorithm.HS256).build(), claims))
                         .getTokenValue();
         return new TokenVO(token, "Bearer", ttl);
+    }
+
+    /** 校验当前密码后，将用户密码重置为系统默认密码，并继续以 BCrypt 哈希保存。 */
+    @Transactional(rollbackFor = Exception.class)
+    public void resetPassword(CredentialsBO request) {
+        UserTPO candidate = users.findByUsername(request.username());
+        UserTPO user = candidate == null ? null : users.lockById(candidate.getId());
+        if (!users.lambdaUpdate()
+                .eq(UserTPO::getId, user.getId())
+                .set(
+                        UserTPO::getPasswordHash,
+                        passwords.encode(AuthConstant.DEFAULT_RESET_PASSWORD))
+                .update()) {
+            throw new ApiException(LibraryErrorCode.USER_NO_LONGER_EXISTS);
+        }
+    }
+
+    private UserTPO verifyCredentials(CredentialsBO credentials) {
+        UserTPO user = users.findByUsername(credentials.username());
+        verifyPassword(credentials, user);
+        return user;
+    }
+
+    private void verifyPassword(CredentialsBO credentials, UserTPO user) {
+        boolean valid =
+                passwords.matches(
+                        credentials.password(), user == null ? dummyHash : user.getPasswordHash());
+        if (user == null || !valid) {
+            throw new ApiException(LibraryErrorCode.UNAUTHORIZED);
+        }
     }
 }

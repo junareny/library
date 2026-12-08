@@ -23,7 +23,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-/** 本人借还书业务接口。 */
+/**
+ * 描述 : 本人借还书业务接口。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @RestController
 @RequestMapping("/ILoanBiz")
 @Tag(name = "借还管理")

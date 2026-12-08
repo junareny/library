@@ -3,7 +3,12 @@ package com.rxs.library.common;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.rxs.library.i18n.LocalizedResultFactory;
 
-/** 控制器基类，构造器注入应用服务和本地化结果工厂。 */
+/**
+ * 描述 : 控制器基类，构造器注入应用服务和本地化结果工厂。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 public abstract class AbstractController<T> {
     private final T appService;
     private final LocalizedResultFactory results;

@@ -2,6 +2,10 @@
 
 提供注册登录、图书检索、详情查看、借阅归还和当前借阅管理，支持中英文切换。前端使用原生 HTML、CSS、JavaScript，由 Spring Boot 同源提供，无需独立构建。
 
+登录窗口提供“重置密码”入口：填写用户名和当前密码，确认后重置密码，然后使用新密码登录。
+对应接口为 `POST /IAuthBiz/resetPassword`，请求字段为 `username` 和 `password`（当前密码）。
+重置接口按 IP 使用注册接口相同的限流配置，独立计数；密码以 BCrypt 哈希保存。已有 JWT 仍在其有效期内可用。
+
 ## 技术栈
 
 Java 21、Maven 3.9+、Spring Boot 3.3.13、Spring Security JWT、MyBatis-Plus 3.5.9、Bucket4j 8.22.0、MySQL 5.7、Flyway、Springdoc、JUnit 5。

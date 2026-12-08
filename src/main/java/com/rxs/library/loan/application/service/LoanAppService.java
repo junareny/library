@@ -20,7 +20,12 @@ import com.rxs.library.user.domain.service.IUserTableService;
 
 import lombok.RequiredArgsConstructor;
 
-/** 遵循用户先锁协议的借阅服务，保证额度和库存的一致性。 */
+/**
+ * 描述 : 遵循用户先锁协议的借阅服务，保证额度和库存的一致性。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Service
 @RequiredArgsConstructor
 public class LoanAppService {

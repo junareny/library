@@ -11,18 +11,27 @@ import lombok.Data;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 
-/** 用户持久化模型，密码字段仅保存 BCrypt 哈希。 */
+/**
+ * 描述 : 用户持久化模型，密码字段仅保存 BCrypt 哈希。
+ *
+ * @author : renyajun
+ * @version : v1
+ */
 @Data
 @Accessors(chain = true)
 @TableName("users")
 public class UserTPO {
+    /** 用户 ID。 */
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 用户名。 */
     private String username;
 
+    /** 密码哈希。 */
     @JsonIgnore @ToString.Exclude private String passwordHash;
 
+    /** 创建时间。 */
     private Instant createdAt;
 
     public UserTPO() {}
